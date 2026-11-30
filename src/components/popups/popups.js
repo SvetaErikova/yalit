@@ -80,7 +80,7 @@ PopupManager.register(
     },
     on_close: (popup_element, params) => {
       setTimeout(() => {
-        popup_element.querySelector(".popup--filters").innerHTML = "";
+        popup_element.querySelector(".popup--filters").replaceChildren();
       }, 110);
     }
   }

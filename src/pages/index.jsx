@@ -63,6 +63,9 @@ export default function Home() {
 						<Button link={"/500"} >
 							500
 						</Button>
+            <Button link={"/scheme"} >
+              Карта
+            </Button>
 					</div>
 
 					<h2>DEV</h2>

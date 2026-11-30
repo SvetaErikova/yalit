@@ -247,7 +247,7 @@ function initBooking() {
         if (inp.hasAttribute('data-children')){
           let selects_list = guests_input.querySelector('.booking__guests-popover-children')
           let selects_list_items = guests_input.querySelector('.booking__guests-popover-children-selects')
-          selects_list_items.innerHTML = "";
+          selects_list_items.replaceChildren();
           children_age = {};
 
           inp.value > 0 ? selects_list.classList.remove('is_hidden') : selects_list.classList.add('is_hidden')
