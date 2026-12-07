@@ -47,7 +47,6 @@
       height: 100%
       object-position: center
       object-fit: cover
-      scale: 1.25
       z-index: 1
     &:after
       content: ""
@@ -105,6 +104,10 @@
       color: var(--text-accent-heavy-contrast)
 
 .block_banner-main
+  .block--head_subtitle,
+  .block--head_caption
+    font-size: clamp(16px,  calc(16px  + (40  - 16)  * ((100vw - 475px) / (1024 - 475))), 40px)
+    font-weight: 400
   .block--head_title
     font-size: var(--fs-display-2)
     @media(min-width: 641px)

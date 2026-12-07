@@ -92,11 +92,12 @@ export const Book = () => {
           <canvas class="book--canvas" role="presentation"></canvas>
           <div class="book--hit" aria-hidden="true"></div>
           <div class="book--sources">
-            {pages.map((page) => (
+            {pages.map((page, index) => (
               <div class="page" key={page.image}>
                 <h3>{page.title}</h3>
                 <img src={page.image} alt="" />
                 <div class="page--copy">{page.copy()}</div>
+                <span class="page--num">{index + 1}</span>
               </div>
             ))}
             {/*<div class="page">*/}

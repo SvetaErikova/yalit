@@ -106,6 +106,7 @@
       --button-color: var(--btn-text-primary-rest)
 
   .page
+    position: relative
     background: #FFF9F2
     color: #2C2824
     box-sizing: border-box
@@ -117,6 +118,23 @@
     display: flex
     flex-direction: column
     gap: 30px
+    &--num
+      position: absolute
+      z-index: 1
+      left: 16px
+      bottom: 12px
+      font-size: var(--fs-caption-2)
+      line-height: 1
+      color: currentColor
+      @media (min-width: 769px)
+        left: 4cqw
+        bottom: 4cqw
+    &:nth-child(even)
+      > .page--num
+        left: auto
+        right: 16px
+        @media (min-width: 769px)
+          right: 4cqw
     @media (min-width: 769px)
       padding: 2cqw 2cqw
       gap: clamp(16px, calc(16px + (20 - 16) * ((100vw - 992px) / (1440 - 992))), 20px)
