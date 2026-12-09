@@ -112,7 +112,9 @@
     font-size: var(--fs-display-2)
     @media(min-width: 641px)
       font-size: clamp(96px, calc(96px + (140 - 96) * ((100vw - 768px) / (1440 - 768))), 140px)
-
+.block_banner-hero:not(.block_banner-main) .block--head
+  max-width: 800px
+  margin: auto
 .block_banner-no_media
   .banner
     min-height: auto
