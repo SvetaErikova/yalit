@@ -25,6 +25,36 @@ function activateQuantityInputs(block) {
   })
 }
 
+function activatePopover(field, name, popovers) {
+  let input = field.querySelector(`.booking__${name}-input`)
+  let popover = field.querySelector(`.booking__${name}-popover`)
+
+  popovers.push(popover)
+
+  const close = () => popover.classList.remove('is_active')
+
+  document.addEventListener('keydown', (e) => {
+    if ( e.key === "Escape" ) close()
+  })
+
+  document.addEventListener('click', (e) => {
+    if ( !field.contains(e.target) ) close()
+  })
+
+  input.addEventListener('click', () => {
+    popovers.forEach(el => el !== popover && el.classList.remove('is_active'))
+    popover.classList.toggle('is_active')
+
+    if ( field.getBoundingClientRect().top > (window.innerHeight / 2) ) {
+      popover.style.cssText = "bottom: 100%; top: unset"
+    } else {
+      popover.style.cssText = "top: 100%; bottom: unset"
+    }
+  })
+
+  return popover
+}
+
 const BOOKING_DATE_LOCALES = {
   'ru-RU': {
     days: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'],
@@ -100,6 +130,8 @@ function initBooking() {
   let calendar_input = block.querySelector('.booking__calendar');
   let booking_button = block.querySelector('.booking__button');
   let guests_input = block.querySelector('.booking__guests')
+  let hotels_input = block.querySelector('.booking__hotels')
+  let popovers = []
 
 
   let booking_link = "", arrival_date = "", leave_date = "", room = "", total_days = "", adults_number = 2,children_age = {}, children_age_link = "";
@@ -177,6 +209,22 @@ function initBooking() {
         }
       }
     }
+  }
+
+  //Hotel input
+  if ( hotels_input ) {
+    let hotel_popup = activatePopover(hotels_input, 'hotels', popovers)
+    let hotel_output = hotels_input.querySelector('#booking__hotels_input')
+    let hotel_items = hotels_input.querySelectorAll('.booking__hotels-popover-item')
+
+    hotel_items.forEach(item => {
+      item.addEventListener('click', () => {
+        hotel_items.forEach(el => el.classList.toggle('is_active', el === item))
+        hotel_output.textContent = item.textContent
+        hotel_output.dataset.hotelId = item.dataset.hotelId
+        hotel_popup.classList.remove('is_active')
+      })
+    })
   }
 
   //Room inputs
@@ -275,25 +323,7 @@ function initBooking() {
       })
     })
 
-    let guest_input_button = guests_input.querySelector('.booking__guests-input')
-    let guest_input_popup = guests_input.querySelector('.booking__guests-popover')
-
-
-    window.addEventListener('keyup', function(e) {
-      if ( e.key === "Escape" ) {
-        guest_input_popup.classList.remove('is_active')
-      }
-    });
-
-    guest_input_button.addEventListener('click', (e)=>{
-      guest_input_popup.classList.toggle('is_active')
-
-      if ( guests_input.getBoundingClientRect().top > (window.innerHeight / 2) ) {
-        guest_input_popup.style.cssText = "bottom: 100%; top: unset"
-      } else {
-        guest_input_popup.style.cssText = "top: 100%; bottom: unset"
-      }
-    })
+    let guest_input_popup = activatePopover(guests_input, 'guests', popovers)
 
     let guest_submit_button = guests_input.querySelector('.js-guests_submit')
     guest_submit_button.addEventListener('click', ()=> {
@@ -333,52 +363,4 @@ window.addEventListener("load", () => {
   initStickyBookingReveal();
 });
 
-function initStickyBookingReveal() {
-  const mediaQuery = window.matchMedia('(min-width: 769px)');
-  if (!mediaQuery.matches) return;
-
-  const stickyBlocks = document.querySelectorAll('.block--search.block--search-sticky');
-  if (!stickyBlocks.length) return;
-
-  const setVisibility = (visible) => {
-    stickyBlocks.forEach((block) => {
-      block.classList.toggle('is_visible', visible);
-    });
-  };
-
-  let lastScrollY = window.scrollY;
-  const threshold = window.innerHeight || 0;
-  const tolerance = 5;
-
-  const handleScroll = () => {
-    if (!mediaQuery.matches) {
-      setVisibility(false);
-      lastScrollY = window.scrollY;
-      return;
-    }
-
-    const currentY = window.scrollY;
-    const isScrollingDown = currentY > lastScrollY + tolerance;
-    const isScrollingUp = currentY < lastScrollY - tolerance;
-
-    if (isScrollingDown && currentY > threshold) {
-      setVisibility(true);
-    } else if (isScrollingUp || currentY <= threshold) {
-      setVisibility(false);
-    }
-
-    lastScrollY = currentY;
-  };
-
-  mediaQuery.addEventListener('change', (event) => {
-    if (!event.matches) {
-      setVisibility(false);
-    } else {
-      lastScrollY = window.scrollY;
-    }
-  });
-
-  setVisibility(false);
-  window.addEventListener('scroll', handleScroll);
-}
 

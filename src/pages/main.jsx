@@ -10,6 +10,7 @@ import { HotelGroupComp } from '../components/content/custom/hotel-group/hotel-g
 import { Block_selection } from '../components/block/_ui/block--selection/block--selection-comp.jsx';
 import { InfoClip } from '../components/content/custom/info-clip/info-clip-comp.jsx';
 import { Form_short } from '../components/form/form_short.jsx';
+import { BookingHero } from '../components/booking/booking-hero.jsx';
 
 
 export default function Home() {
@@ -24,7 +25,7 @@ export default function Home() {
         ]}
         className={"block_banner-main"}
       ></Block_banner>
-      <Booking></Booking>
+      <BookingHero></BookingHero>
       <InfoClip></InfoClip>
       <HotelGroupComp></HotelGroupComp>
 

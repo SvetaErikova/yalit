@@ -68,6 +68,7 @@
         font-size: 1.2em
         color: var(--text-primary)
         margin-left: auto
+    &__hotels,
     &__guests
       position: relative
       &-input
@@ -77,78 +78,110 @@
         align-items: center
         width: 100%
         height: var(--button-context-height, 48px)
-        border-bottom: 1px solid var(--line-neutral-tertiary)
+
         cursor: pointer
         text-overflow: ellipsis
         overflow: hidden
         justify-content: flex-start
         line-height: 1em
-        #booking__guests_input
+        & > span:first-child
           width: 100%
+          white-space: nowrap
         [class^=icon-]
           font-size: 1.2em
           color: var(--text-secondary)
+          transition: var(--transition)
 
       &-popover
         position: absolute
+        left: 0
+        min-width: 100%
+        width: max-content
         display: none
-        background-color: var(--bg-primary)
+        background-color: var(--bg-page)
         padding: 12px
-        border-radius: var(--border-corner-s)
+        border-radius: var(--border-corner-button)
         z-index: 10
-        input
-          text-align: center
         &.is_active
           display: block
-        &-input
+
+      &:has(> .is_active) [class^=icon-ic-chevron]
+        scale: 1 -1
+
+    &__hotels-popover
+      &.is_active
+        display: flex
+        flex-direction: column
+        gap: 4px
+      &-item
+        width: 100%
+        padding: 8px 12px
+        border: none
+        border-radius: var(--border-corner-button)
+        background-color: transparent
+        color: var(--text-primary)
+        font: inherit
+        text-align: left
+        transition: var(--transition)
+        cursor: pointer
+        &:hover,
+        &:focus-visible
+          background-color: var(--surface-secondary)
+        &.is_active
+          color: var(--text-accent-heavy)
+
+    &__guests-popover
+      input
+        text-align: center
+      &-input
+        display: flex
+        align-items: center
+        gap: 8px
+        padding: 8px 0
+        justify-content: space-between
+        white-space: nowrap
+        &-number
+          width: 4em
+          text-align: center
+
+      &-item
+        margin-bottom: 16px
+      &-children
+        margin: 16px 0
+        display: flex
+        flex-direction: column
+        gap: 10px
+        &.is_hidden
+          display: none
+        &-select
           display: flex
           align-items: center
-          gap: 8px
-          padding: 8px 0
-          justify-content: space-between
-          white-space: nowrap
-          &-number
-            width: 4em
-            text-align: center
-
-        &-item
-          margin-bottom: 16px
-        &-children
-          margin: 16px 0
+          gap: 12px
+          span
+            white-space: nowrap
+          &-item
+            font-weight: 400
+            display: flex
+            min-height: 100%
+            padding: 12px 16px
+            cursor: pointer
+            align-items: center
+            justify-content: flex-start
+            text-overflow: ellipsis
+            overflow: hidden
+            outline: none
+            border: none
+            flex-grow: 1
+            background-color: transparent
+        &-selects
           display: flex
           flex-direction: column
           gap: 10px
-          &.is_hidden
-            display: none
-          &-select
-            display: flex
-            align-items: center
-            gap: 12px
-            span
-              white-space: nowrap
-            &-item
-              font-weight: 400
-              display: flex
-              min-height: 100%
-              padding: 12px 16px
-              cursor: pointer
-              align-items: center
-              justify-content: flex-start
-              text-overflow: ellipsis
-              overflow: hidden
-              outline: none
-              border: none
-              flex-grow: 1
-              background-color: transparent
-          &-selects
-            display: flex
-            flex-direction: column
-            gap: 10px
-        &-button
+      &-button
+        width: 100%
+        .button
           width: 100%
-          .button
-            width: 100%
-            justify-content: center
+          justify-content: center
       &__button
         .button
           padding-bottom: 12px
@@ -162,6 +195,7 @@
       gap: 12px
       color: #2A302A
 
+    &__hotels,
     &__calendar_wrapper,
     &__guests,
     &__button
@@ -200,6 +234,7 @@
       border-radius: 50px
       & > div
         border-right: 1px solid var(--surface-accent-primary)
+    &__hotels,
     &__calendar_wrapper,
     &__guests
       padding: 0 var(--g-xxs)
@@ -212,14 +247,14 @@
       border-bottom: none
       &--item
         flex: none
+    &__hotels-input,
     &__guests-input
       border-bottom: none
+    &__hotels,
     &__calendar_wrapper,
     &__guests,
     &__button
       width: auto
-    &__guests
-      padding: 0 var(--g-xxs)
     &__button
       .button
         width: auto
